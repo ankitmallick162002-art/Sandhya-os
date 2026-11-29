@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sandhya Desk — your computer, in golden hour</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#06070c;--ink:#eef2ff;--mut:#8b93ad;--card:rgba(17,19,31,.78);--line:rgba(255,255,255,.1);--c1:#5df2ff;--c2:#c6ff4d;--c3:#ff4dd8;--btn:#04060a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef1f8;--ink:#10131f;--mut:#566079;--card:rgba(255,255,255,.82);--line:rgba(0,0,0,.1);--c1:#0092b0;--c2:#4f8a00;--c3:#c4129c;--btn:#fff;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#06070c;--ink:#eef2ff;--mut:#8b93ad;--card:rgba(17,19,31,.78);--line:rgba(255,255,255,.1);--c1:#5df2ff;--c2:#c6ff4d;--c3:#ff4dd8;--btn:#04060a}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Space Grotesk',system-ui,-apple-system,sans-serif;overflow-x:hidden;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 75%);animation:gm 20s linear infinite}
+@keyframes gm{to{background-position:0 48px,48px 0}}
+.glow{position:fixed;width:60vmax;height:60vmax;border-radius:50%;z-index:-1;pointer-events:none;opacity:.35;background:radial-gradient(circle,var(--c1),transparent 60%);top:-30vmax;left:-20vmax;animation:dr 18s ease-in-out infinite alternate}
+.glow.g2{background:radial-gradient(circle,var(--c3),transparent 60%);top:auto;left:auto;bottom:-35vmax;right:-25vmax;animation-delay:-8s}
+@keyframes dr{to{transform:translate3d(8vmax,6vmax,0)}}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
+nav b{letter-spacing:.2em;font-size:13px;margin-right:auto}nav b i{font-style:normal;color:var(--c2)}
+nav a{color:var(--mut);text-decoration:none;font-size:13px}nav a:hover{color:var(--ink)}
+@media(max-width:640px){nav a:not(.go){display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:700 14px 'Space Grotesk',sans-serif;color:var(--btn);padding:12px 22px;border-radius:999px;background:linear-gradient(90deg,var(--c1),var(--c2));box-shadow:0 0 28px color-mix(in srgb,var(--c1) 45%,transparent);text-decoration:none;transition:transform .25s cubic-bezier(.3,2,.5,1),box-shadow .25s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-3px) scale(1.04)}.btn:active{transform:scale(.95)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6),transparent 70%);transform:translateX(-120%);animation:sh 3.6s ease-in-out infinite}@keyframes sh{60%,100%{transform:translateX(120%)}}
+.ghost{background:none;color:var(--ink);border:1px solid var(--line);box-shadow:none}.ghost::after{display:none}.ghost:hover{border-color:var(--c1)}
+.sm{padding:8px 14px;font-size:12px}
+/* hero */
+.hero{padding:64px 0 40px;text-align:center}
+.tag{display:inline-block;font:12px 'JetBrains Mono',monospace;letter-spacing:.18em;color:var(--c2);border:1px solid var(--line);padding:7px 14px;border-radius:999px;background:var(--card)}
+h1{font-size:clamp(54px,15vw,170px);line-height:.88;letter-spacing:-.05em;margin:22px 0 14px;text-transform:uppercase}
+h1 span{display:block;overflow:hidden}h1 span>em{display:inline-block;font-style:normal;animation:up 1s cubic-bezier(.2,.9,.2,1) both}
+h1 span:first-child em{background:linear-gradient(90deg,var(--c1),var(--c3),var(--c2),var(--c1));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up 1s both,gs 6s linear infinite}
+h1 span:last-child em{color:transparent;-webkit-text-stroke:2px var(--c1);animation:up 1s .15s both,fl 4s 1.2s ease-in-out infinite}
+@keyframes up{from{transform:translateY(110%) rotate(5deg)}}@keyframes gs{to{background-position:300%}}@keyframes fl{50%{-webkit-text-stroke-color:var(--c3)}}
+.sub{max-width:620px;margin:0 auto 26px;color:var(--mut);font-size:18px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.devsw{display:inline-flex;gap:4px;margin:34px 0 18px;padding:4px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.devsw button{border:0;background:none;color:var(--mut);font:600 13px 'Space Grotesk';padding:8px 16px;border-radius:999px;cursor:pointer;transition:.25s}.devsw button.on{background:var(--ink);color:var(--bg)}
+.stage{display:grid;place-items:center;perspective:1400px;min-height:300px}
+.dev{width:min(100%,760px);aspect-ratio:16/10;border-radius:18px;border:9px solid #1a1d2b;background:#000;position:relative;overflow:hidden;box-shadow:0 40px 80px -20px color-mix(in srgb,var(--c1) 35%,transparent),0 0 0 1px var(--line);transform:rotateX(8deg);transition:width .7s cubic-bezier(.2,.9,.2,1),aspect-ratio .7s,border-radius .5s,transform .7s}
+.dev[data-d=tablet]{width:min(70%,480px);aspect-ratio:4/3;border-radius:26px;transform:rotateX(4deg) rotateY(-6deg)}
+.dev[data-d=phone]{width:min(46%,230px);aspect-ratio:9/18;border-radius:34px;transform:rotateX(0) rotateY(8deg)}
+.wall{position:absolute;inset:0;transition:background 1.2s}
+.dim{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .8s;pointer-events:none}
+.bar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:8px;padding:6px 12px;font:11px 'JetBrains Mono',monospace;color:#fff;background:rgba(0,0,0,.35);z-index:3}
+.tray{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:6px 10px;border-radius:16px;background:rgba(255,255,255,.18);z-index:3;font-size:18px}
+.toast{position:absolute;right:10px;bottom:56px;max-width:80%;background:#fff;color:#10131f;padding:9px 12px;border-radius:12px;font-size:12px;box-shadow:0 12px 30px rgba(0,0,0,.4);transform:translateX(130%);transition:transform .5s cubic-bezier(.2,1.2,.4,1);z-index:4}.toast.on{transform:none}
+.tk{margin-top:30px;overflow:hidden;border-block:1px solid var(--line);padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.tk div{display:flex;gap:44px;width:max-content;animation:mq 30s linear infinite;font:12px 'JetBrains Mono',monospace;letter-spacing:.2em;color:var(--mut);text-transform:uppercase}@keyframes mq{to{transform:translateX(-50%)}}
+/* cards */
+h2{font-size:clamp(34px,6vw,64px);letter-spacing:-.04em;line-height:1;margin:70px 0 10px;text-transform:uppercase}h2 em{font-style:normal;color:var(--c2)}
+.lead{color:var(--mut);max-width:560px;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.card{position:relative;background:var(--card);border-radius:26px;padding:22px;isolation:isolate;overflow:hidden;transition:transform .35s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0 65%,var(--c1),var(--c3),var(--c2),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:sp 7s linear infinite;pointer-events:none;z-index:-1}@keyframes sp{to{--a:360deg}}
+.card:hover{transform:translateY(-6px)}
+.card h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px;display:flex;gap:10px;align-items:center}.card h3 i{font:700 11px 'JetBrains Mono';color:var(--btn);background:var(--c2);border-radius:6px;padding:3px 7px;font-style:normal}
+.card>p{color:var(--mut);font-size:14px;margin-bottom:14px}
+.rv{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.scr{position:relative;flex:1;min-width:140px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid var(--line);transition:background .8s}
+.sun{position:absolute;width:26px;height:26px;border-radius:50%;margin:-13px;background:radial-gradient(circle,#fff6c9,#ffc760);box-shadow:0 0 24px #ffc760;transition:left .3s,top .3s,background .5s}
+.scr .dim{transition:opacity .4s}.scr small{position:absolute;left:8px;bottom:6px;font:11px 'JetBrains Mono';color:#fff;z-index:2;text-shadow:0 1px 4px #000}
+.dial{width:112px;height:112px;flex:0 0 112px}.dial circle{fill:none;stroke-width:9}.dial .tr{stroke:var(--line)}.dial .ar{stroke:url(#dg);stroke-linecap:round;stroke-dasharray:339.3;transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dashoffset .4s}.dial text{fill:var(--ink);font:700 22px 'Space Grotesk';text-anchor:middle}
+input[type=range]{width:100%;margin:14px 0 8px;accent-color:var(--c2);height:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button,.chip{border:1px solid var(--line);background:none;color:var(--ink);font:600 12px 'Space Grotesk';padding:7px 13px;border-radius:999px;cursor:pointer;transition:.2s}.chips button:hover{border-color:var(--c1);color:var(--c1)}.chips button.on{background:var(--c1);color:var(--btn);border-color:var(--c1)}
+.mini{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--line);background:#111}
+.log{font:12px 'JetBrains Mono';color:var(--mut);margin-top:10px;min-height:54px}.log div{animation:fi .4s both}.log b{color:var(--c2)}@keyframes fi{from{opacity:0;transform:translateX(-8px)}}
+.ring{width:132px;height:132px;flex:0 0 132px;position:relative}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:8}.ring .a{stroke:var(--c3);stroke-linecap:round;stroke-dasharray:352;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}.ring span{position:absolute;inset:0;display:grid;place-items:center;font:700 24px 'JetBrains Mono'}
+.apps{display:flex;flex-wrap:wrap;gap:8px;flex:1}.app{font:12px 'JetBrains Mono';padding:7px 11px;border-radius:10px;border:1px solid var(--line);transition:.3s}.app.x{opacity:.45;text-decoration:line-through;border-color:var(--c3);color:var(--c3);animation:shk .4s}@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.win{position:absolute;left:8%;top:14%;width:62%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px 10px;color:#fff;font-size:12px;transition:all .5s cubic-bezier(.2,.9,.2,1);transform-origin:50% 100%}.win.min{transform:translateY(120%) scale(.2);opacity:0}
+.win header{display:flex;justify-content:space-between;margin-bottom:4px}.win button{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:6px;cursor:pointer;width:22px}
+.dock{display:flex;gap:10px;justify-content:center;align-items:flex-end;height:96px;padding:10px;border-radius:22px;background:color-mix(in srgb,var(--ink) 8%,transparent);border:1px solid var(--line)}
+.dock button{border:0;background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--ink) 14%,transparent));width:58px;height:58px;border-radius:16px;font-size:28px;cursor:pointer;transition:transform .18s cubic-bezier(.3,2,.5,1);transform-origin:50% 100%;box-shadow:0 8px 16px rgba(0,0,0,.3)}.dock button.bn{animation:bn .6s}@keyframes bn{30%{transform:translateY(-26px)}60%{transform:translateY(0)}80%{transform:translateY(-10px)}}
+.pb{height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width 1.2s}
+.bat{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.cell{width:92px;height:42px;border:3px solid var(--ink);border-radius:9px;padding:3px;position:relative}.cell::after{content:"";position:absolute;right:-9px;top:11px;width:5px;height:14px;background:var(--ink);border-radius:2px}.cell i{display:block;height:100%;border-radius:4px;background:var(--c2);transition:width .3s,background .3s}.cell.low i{background:var(--c3)}
+.saver{display:inline-block;font:700 11px 'JetBrains Mono';padding:5px 10px;border-radius:999px;background:var(--c3);color:#fff;opacity:0;transform:scale(.8);transition:.3s}.card.lowp .saver{opacity:1;transform:none}.card.lowp *{animation-play-state:paused!important}.card.lowp::before{animation:none}
+.spark{width:100%;height:46px;margin-top:10px}.spark polyline{fill:none;stroke:var(--c1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.sw{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:14px;cursor:pointer}.sw input{display:none}.sw b{width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;transition:.3s}.sw b::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:.3s cubic-bezier(.3,2,.5,1)}.sw input:checked+b{background:var(--c2)}.sw input:checked+b::after{left:21px;background:var(--btn)}
+.term{background:#05060a;border:1px solid var(--line);border-radius:16px;padding:16px;font:13px/1.7 'JetBrains Mono',monospace;color:#9affc4;position:relative;overflow-x:auto;white-space:pre;margin-top:12px}.term .cp{position:absolute;right:10px;top:10px}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:99px;border:1px solid var(--line)}.tabs button{border:0;background:none;color:var(--mut);font:600 13px 'Space Grotesk';padding:7px 16px;border-radius:99px;cursor:pointer}.tabs button.on{background:var(--ink);color:var(--bg)}
+footer{text-align:center;color:var(--mut);padding:60px 20px 90px;font-size:13px}
+#gt{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:99px;font-weight:600;z-index:60;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}#gt.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<div class="glow"></div><div class="glow g2"></div>
+<nav><b>SANDHYA<i>/</i>DESK</b><a href="#feat">Features</a><a href="#install">Install</a><a href="https://claude.ai/artifact/9KpYmQzarUrdS6nZGkeCo1" target="_blank" rel="noopener">Web version</a><a class="btn sm go" href="#install">Get the app</a></nav>
+
+<section class="wrap hero">
+  <span class="tag">DESKTOP APP · WINDOWS · MACOS</span>
+  <h1><span><em>Sandhya</em></span><span><em>Desk</em></span></h1>
+  <p class="sub">Your whole computer follows the sun. Screen brightness, wallpaper, focus, reminders, apps and battery, all tuned to golden hour.</p>
+  <div class="cta"><a class="btn" href="#feat">See it work</a><a class="btn ghost" href="#install">Install steps</a></div>
+  <div class="devsw" id="devsw"><button class="on" data-d="laptop">Laptop</button><button data-d="tablet">Tablet</button><button data-d="phone">Phone</button></div>
+  <div class="stage"><div class="dev" id="dev" data-d="laptop">
+    <div class="wall" id="hw"></div><div class="dim" id="hd"></div>
+    <div class="bar"><span>✦ Sandhya</span><span id="hb">🔋 82% · CPU 11%</span><span id="hc">6:42 PM</span></div>
+    <div class="toast" id="ht"></div>
+    <div class="tray"><span>💠</span><span>🎧</span><span>🌐</span><span>📁</span></div>
+  </div></div>
+  <div class="tk"><div id="tk"></div></div>
+</section>
+
+<section class="wrap" id="feat">
+  <h2 class="rv">Six ways it <em>feels alive</em></h2>
+  <p class="lead rv">Everything below is a live preview you can poke. The real app does it on your actual computer.</p>
+  <div class="grid">
+
+    <div class="card rv"><h3><i>01</i> Sky → Screen brightness</h3><p>Slide through the day. Your real display dims at night and glows at noon.</p>
+      <div class="row"><svg class="dial" viewBox="0 0 120 120"><defs><linearGradient id="dg"><stop offset="0" stop-color="#5df2ff"/><stop offset="1" stop-color="#c6ff4d"/></linearGradient></defs><circle class="tr" cx="60" cy="60" r="54"/><circle class="ar" id="arc" cx="60" cy="60" r="54"/><text id="bv" x="60" y="68">95%</text></svg>
+      <div class="scr" id="s1"><div class="sun" id="sun"></div><div class="dim" id="d1"></div><small id="t1">12:00 PM</small></div></div>
+      <input type="range" id="hr" min="0" max="24" step=".25" value="12" aria-label="Hour of day">
+      <div class="chips" id="skb"><button data-s="dawn">Dawn</button><button data-s="dusk">Dusk</button><button data-s="monsoon">Monsoon</button><button data-s="midnight">Midnight</button></div></div>
+
+    <div class="card rv"><h3><i>02</i> Real desktop wallpaper</h3><p>Pick a sky, upload a photo or snap one. It becomes your actual wallpaper.</p>
+      <div class="mini"><div class="wall" id="mw"></div></div>
+      <div class="chips" style="margin-top:12px" id="wl"><button data-w="0">Dusk</button><button data-w="1">Dawn</button><button data-w="2">Monsoon</button><button data-w="3">Midnight</button><button id="up">⬆ Upload</button><button id="cam">📸 Snap</button></div>
+      <input type="file" id="fi" accept="image/*" hidden><div class="log" id="wlog"></div></div>
+
+    <div class="card rv"><h3><i>03</i> Focus shield</h3><p>Starts a timer, closes distracting apps, blocks sites and chimes when you’re done.</p>
+      <div class="row"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" stroke="var(--line)"/><circle class="a" id="fr" cx="66" cy="66" r="56"/></svg><span id="fk">25:00</span></div>
+      <div class="apps" id="apps"><span class="app">Discord</span><span class="app">Telegram</span><span class="app">Steam</span><span class="app">WhatsApp</span></div></div>
+      <label class="sw"><input type="checkbox" id="sites"><b></b>Also block YouTube, Instagram, Reddit</label>
+      <button class="btn" id="fgo">▶ Start 25 min (demo: 20 s)</button><div class="log" id="flog"></div></div>
+
+    <div class="card rv"><h3><i>04</i> Native reminders</h3><p>Minimize the app. The reminder still pops up as a real system notification.</p>
+      <div class="mini" id="rm"><div class="wall" style="background:linear-gradient(160deg,#2b1b5c,#7b5cff 60%,#ff7a8a)"></div>
+        <div class="win" id="rw"><header><b>Sandhya OS</b><button id="rmin">–</button></header>Reminders: all quiet ✦</div><div class="toast" id="rt"></div></div>
+      <div class="row" style="margin-top:12px"><button class="btn sm" id="r5">⏰ Remind me in 5 s</button><button class="btn ghost sm" id="rmax">Restore window</button></div></div>
+
+    <div class="card rv"><h3><i>05</i> App launcher dock</h3><p>One tap opens VS Code, Spotify, Chrome or your files.</p>
+      <div class="dock" id="dock"><button data-n="Visual Studio Code">💠</button><button data-n="Spotify">🎧</button><button data-n="Chrome">🌐</button><button data-n="Files">📁</button></div>
+      <div class="log" id="dlog">Tap an icon.</div><div class="pb"><i id="dpb"></i></div></div>
+
+    <div class="card rv" id="bc"><h3><i>06</i> Battery & power saver</h3><p>Live battery and system stats. Under 20%, the whole app calms down to save power.</p>
+      <div class="bat"><div class="cell" id="cell"><i id="cf" style="width:82%"></i></div><div><b class="mono" id="bt">🔋 82%</b><br><span class="mono" style="color:var(--mut);font-size:12px" id="cpu">CPU 11% · RAM 38%</span></div><span class="saver">POWER SAVER</span></div>
+      <input type="range" id="br" min="1" max="100" value="82" aria-label="Battery">
+      <label class="sw"><input type="checkbox" id="plug"><b></b>Plugged in</label>
+      <svg class="spark" viewBox="0 0 200 46" preserveAspectRatio="none"><polyline id="sp" points=""/></svg></div>
+  </div>
+</section>
+
+<section class="wrap" id="install">
+  <h2 class="rv">Install in <em>3 commands</em></h2>
+  <p class="lead rv">Python 3.12 or newer. If a package fails on a very new Python, use 3.13.</p>
+  <a class="btn rv" id="dl" href="#" target="_blank" rel="noopener" hidden style="margin-bottom:18px">⬇ Download the app files</a>
+  <div class="tabs rv" id="ot"><button class="on" data-o="win">Windows</button><button data-o="mac">macOS</button></div>
+  <div class="term rv"><button class="btn ghost sm cp" data-c="1">Copy</button><span id="c1"></span></div>
+  <div class="term rv"><button class="btn ghost sm cp" data-c="2">Copy</button><span id="c2"></span></div>
+  <div class="term rv"><button class="btn ghost sm cp" data-c="3">Copy</button><span id="c3"></span></div>
+  <p class="lead" style="margin-top:14px">Preview page only: real brightness, wallpaper, notifications and app launching run in the desktop app, not in a browser.</p>
+</section>
+<footer>Sandhya Desk · a calmer way to use your computer ✦</footer>
+<div id="gt"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let tT;function toast(m){const g=$('#gt');g.textContent=m;g.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>g.classList.remove('on'),2200)}
+// chime (Web Audio)
+let AC;function chime(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();[660,880,1318].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.14;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+1.3)})}catch(e){}}
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.1});$$('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%3)*.08+'s';io.observe(e)});
+$('#tk').innerHTML=Array(2).fill(['Screen brightness','Desktop wallpaper','Focus shield','Native reminders','App launcher','Battery aware','Windows','macOS','Tablet','Phone'].map(t=>'<span>✦ '+t+'</span>').join('')).join('');
+// sky helpers
+const P=[[0,'#0b0820','#1a1040'],[5,'#2b1b5c','#ff9a8b'],[7,'#8be0ff','#ffe6a7'],[12,'#4f9bff','#bfe6ff'],[17,'#ffb36b','#ff7a8a'],[19,'#6a4cc9','#ff6a88'],[21,'#1a1040','#3b2a7a'],[24,'#0b0820','#1a1040']];
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>'rgb('+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*t)).join()+')';
+const sky=h=>{const i=P.findIndex((p,k)=>h<=P[k+1][0]),a=P[i],b=P[i+1],t=(h-a[0])/(b[0]-a[0]);return`linear-gradient(180deg,${mix(a[1],b[1],t)},${mix(a[2],b[2],t)})`};
+const BP=[[0,25],[5,25],[7,70],[12,95],[17,80],[19,50],[21,25],[24,25]];
+const bright=h=>{for(let i=0;i<BP.length-1;i++){const a=BP[i],b=BP[i+1];if(h<=b[0])return Math.round(a[1]+(b[1]-a[1])*(h-a[0])/(b[0]-a[0]))}return 25};
+const clock=h=>{const H=Math.floor(h)%12||12,m=Math.round((h%1)*60);return`${H}:${String(m).padStart(2,'0')} ${h%24<12?'AM':'PM'}`};
+let mon=false;
+function s1(h){const night=h<5.5||h>20,d=night?(h+12)%24:h,u=Math.min(1,Math.max(0,(d-6)/12));const b=mon?45:bright(h);
+$('#s1').style.background=mon?'linear-gradient(180deg,#9ec5d9,#2b3a67)':sky(h);$('#sun').style.left=(8+u*84)+'%';$('#sun').style.top=(88-Math.sin(Math.PI*u)*70)+'%';$('#sun').style.background=night?'radial-gradient(circle,#fff,#aab4ff)':'radial-gradient(circle,#fff6c9,#ffc760)';
+$('#d1').style.opacity=(100-b)/130;$('#arc').style.strokeDashoffset=339.3*(1-b/100);$('#bv').textContent=b+'%';$('#t1').textContent=clock(h)+(mon?' · monsoon':'')}
+$('#hr').oninput=()=>{mon=false;$$('#skb button').forEach(x=>x.classList.remove('on'));s1(+$('#hr').value)};
+$('#skb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m={dawn:6.5,dusk:18.5,midnight:1,monsoon:11}[b.dataset.s];mon=b.dataset.s==='monsoon';$('#hr').value=m;$$('#skb button').forEach(x=>x.classList.toggle('on',x===b));s1(m);toast('Brightness → '+(mon?45:bright(m))+'% (screen dims on your PC)')};
+s1(12);
+// wallpaper
+const WP=['linear-gradient(160deg,#ffb199,#ff7a8a 40%,#7b5cff)','linear-gradient(160deg,#ffe6a7,#ffb36b 50%,#ff8fa3)','linear-gradient(160deg,#9ec5d9,#5b7fa6 50%,#2b3a67)','linear-gradient(160deg,#2b1b5c,#150f33 50%,#05030f)'];
+$('#mw').style.background=WP[0];
+function setW(bg,name){$('#mw').style.background=bg;const l=$('#wlog');l.innerHTML='';[`saving image <b>${name}</b>`,'writing C:\\Users\\you\\.sandhya\\wallpapers\\sandhya_'+(Date.now()%1e6)+'.jpg','setting desktop wallpaper <b>✓ done</b>'].forEach((t,i)=>setTimeout(()=>{const d=document.createElement('div');d.innerHTML=t;l.appendChild(d)},i*500))}
+$('#wl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='up')return $('#fi').click();if(b.id==='cam')return cam();setW(WP[+b.dataset.w],b.textContent)};
+$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>setW(`center/cover url(${r.result})`,f.name.slice(0,22));r.readAsDataURL(f)};
+async function cam(){try{const s=await navigator.mediaDevices.getUserMedia({video:true}),v=document.createElement('video');v.srcObject=s;v.muted=true;await v.play();await new Promise(r=>setTimeout(r,500));const c=document.createElement('canvas');c.width=640;c.height=400;c.getContext('2d').drawImage(v,0,0,640,400);s.getTracks().forEach(t=>t.stop());setW(`center/cover url(${c.toDataURL('image/jpeg',.8)})`,'webcam snap')}catch(e){toast('Camera is blocked in this preview. Try Upload.')}}
+// focus
+let fT=null,fs=0;const APPS=$$('#apps .app');
+function fend(done){clearInterval(fT);fT=null;$('#fgo').textContent='▶ Start 25 min (demo: 20 s)';$('#fr').style.strokeDashoffset=0;$('#fk').textContent='25:00';APPS.forEach(a=>a.classList.remove('x'));if(done){chime();showToast($('#ht'),'🍵 Focus session complete. Take a slow breath.');toast('Native notification + chime ✓');$('#flog').innerHTML='<div><b>✓</b> notification sent, apps restored</div>'}else $('#flog').innerHTML=''}
+$('#fgo').onclick=()=>{if(fT)return fend(false);fs=20;$('#fgo').textContent='■ Stop focusing';const lg=$('#flog');lg.innerHTML='<div>focus mode <b>ON</b></div>';APPS.forEach((a,i)=>setTimeout(()=>{if(fT){a.classList.add('x');lg.insertAdjacentHTML('beforeend',`<div>closed <b>${a.textContent}</b></div>`)}},700+i*600));if($('#sites').checked)setTimeout(()=>fT&&lg.insertAdjacentHTML('beforeend','<div>blocked <b>youtube · instagram · reddit</b></div>'),3300);
+fT=setInterval(()=>{fs--;const left=Math.max(0,fs)/20,m=Math.floor(left*25),s=Math.round((left*25-m)*60);$('#fk').textContent=String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('#fr').style.strokeDashoffset=352*(1-left);if(fs<=0)fend(true)},1000)};
+function showToast(el,t){el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),3800)}
+// reminders
+$('#rmin').onclick=()=>{$('#rw').classList.add('min');toast('Window minimized')};$('#rmax').onclick=()=>$('#rw').classList.remove('min');
+$('#r5').onclick=()=>{$('#rw').classList.add('min');toast('Minimized. Reminder in 5 s…');setTimeout(()=>{chime();showToast($('#rt'),'⏰ Reminder: drink water 💧')},5000)};
+// dock
+const dk=$('#dock');dk.onmousemove=e=>{[...dk.children].forEach(b=>{const r=b.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2));b.style.transform=`scale(${1+Math.max(0,1-d/110)*.55})`})};dk.onmouseleave=()=>[...dk.children].forEach(b=>b.style.transform='');
+dk.onclick=e=>{const b=e.target.closest('button');if(!b)return;b.classList.remove('bn');void b.offsetWidth;b.classList.add('bn');$('#dlog').innerHTML=`Opening <b style="color:var(--c2)">${b.dataset.n}</b>…`;const p=$('#dpb');p.style.transition='none';p.style.width='0';void p.offsetWidth;p.style.transition='width 1.2s';p.style.width='100%';setTimeout(()=>{$('#dlog').innerHTML=`<b style="color:var(--c2)">${b.dataset.n}</b> is open ✓`},1250)};
+// battery
+let hist=Array.from({length:30},()=>10+Math.random()*30);
+function bat(){const v=+$('#br').value,pl=$('#plug').checked,low=!pl&&v<20;$('#cf').style.width=v+'%';$('#cell').classList.toggle('low',v<20);$('#bt').textContent=(pl?'⚡ ':'🔋 ')+v+'%';$('#bc').classList.toggle('lowp',low);if(low&&!bat.s){bat.s=1;toast('Under 20%: power saver on 🌿')}if(!low)bat.s=0;sysb()}
+function sysb(){const c=Math.round(hist[hist.length-1]);$('#cpu').textContent=`CPU ${c}% · RAM ${38+(c%7)}%`;$('#sp').setAttribute('points',hist.map((y,i)=>`${i*(200/29)},${46-y*.9}`).join(' '))}
+$('#br').oninput=bat;$('#plug').onchange=bat;bat();
+setInterval(()=>{if($('#bc').classList.contains('lowp'))return;hist.push(8+Math.random()*40);hist.shift();sysb()},900);
+// hero device
+$('#devsw').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#devsw button').forEach(x=>x.classList.toggle('on',x===b));$('#dev').dataset.d=b.dataset.d};
+const HS=[{w:WP[0],b:55,t:'6:42 PM',m:'🌇 Dusk: brightness 55%'},{w:WP[1],b:70,t:'6:30 AM',m:'🖼 Wallpaper set: Dawn'},{w:WP[2],b:45,t:'11:05 AM',m:'🍵 Focus complete ✦'},{w:WP[3],b:25,t:'11:48 PM',m:'⏰ Reminder: go to sleep'}];let hi=0,bp=82;
+function hero(){const s=HS[hi%4];hi++;$('#hw').style.background=s.w;$('#hd').style.opacity=(100-s.b)/130;$('#hc').textContent=s.t;bp=Math.max(21,bp-1);$('#hb').textContent=`🔋 ${bp}% · CPU ${8+Math.round(Math.random()*20)}%`;showToast($('#ht'),s.m)}
+hero();setInterval(hero,4200);
+// install
+const CM={win:['pip install pywebview screen-brightness-control psutil winotify plyer pyinstaller','python app.py','pyinstaller --noconfirm --onefile --windowed --name SandhyaOS --add-data "index.html;." --collect-submodules screen_brightness_control --collect-all webview app.py'],mac:['pip3 install pywebview screen-brightness-control psutil plyer pyinstaller','python3 app.py','pyinstaller --noconfirm --windowed --name SandhyaOS --add-data "index.html:." --collect-all webview app.py']};
+function cmds(o){[1,2,3].forEach(i=>$('#c'+i).textContent=CM[o][i-1])}cmds('win');
+$('#ot').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#ot button').forEach(x=>x.classList.toggle('on',x===b));cmds(b.dataset.o)};
+$$('.cp').forEach(b=>b.onclick=async()=>{const t=$('#c'+b.dataset.c).textContent;try{await navigator.clipboard.writeText(t);toast('Copied ✓')}catch(e){const r=document.createRange();r.selectNodeContents($('#c'+b.dataset.c));getSelection().removeAllRanges();getSelection().addRange(r);toast('Selected. Press Ctrl+C')}});
+// Paste the public link to your app.py + index.html download here (GitHub Release, Drive, etc.) to show the download button
+const DOWNLOAD_URL='';if(DOWNLOAD_URL){const d=$('#dl');d.href=DOWNLOAD_URL;d.hidden=false}
+</script></body></html>
