@@ -1,0 +1,117 @@
+# Builds the Sandhya OS desktop apps and publishes them as a GitHub Release:
+#   Sandhya-OS-Setup.exe             Windows 10 and 11 installer (Desktop + Start menu icon)
+#   Sandhya-OS-Mac-AppleSilicon.dmg  Macs with an Apple chip (M1 and newer)
+#   Sandhya-OS-Mac-Intel.dmg         Macs with an Intel chip
+# The website's Download button links to .../releases/latest/download/<file name>.
+# Runs when anything in desktop/ changes, or by hand from the Actions tab (Run workflow).
+# Optional: set the repository variable SANDHYA_SITE_URL (Settings > Secrets and variables > Actions >
+# Variables) to your hosted Sandhya OS address, so the app opens customers' accounts and plans.
+name: Build Sandhya OS desktop apps
+
+on:
+  push:
+    branches: [main, desktop-installers]
+    paths: ["desktop/**", ".github/workflows/build-desktop.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  RELEASE_TAG: desktop-latest
+  GH_REPO: ${{ github.repository }}
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Link the app to the website
+        shell: bash
+        env:
+          SITE: ${{ vars.SANDHYA_SITE_URL }}
+        run: |
+          python -c "import json,os; json.dump({'site': os.environ.get('SITE','').strip().rstrip('/')}, open('site.json','w'))"
+      - name: Get the parts
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-windows.txt
+      - name: Build Sandhya OS.exe
+        run: pyinstaller --noconfirm --clean sandhya.spec
+      - name: Check the app has everything
+        shell: pwsh
+        run: |
+          $env:SANDHYA_SELFTEST = Join-Path $PWD 'selftest.txt'
+          $p = Start-Process -FilePath 'dist\Sandhya OS\Sandhya OS.exe' -PassThru
+          if (-not $p.WaitForExit(180000)) { $p.Kill(); throw 'The app did not finish its check in 3 minutes' }
+          Get-Content selftest.txt
+          if ($p.ExitCode -ne 0) { throw "The app check failed (exit code $($p.ExitCode))" }
+      - name: Make the installer
+        shell: pwsh
+        run: |
+          choco upgrade innosetup -y --no-progress
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed' }
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ../.github/scripts/publish.sh dist-installer/Sandhya-OS-Setup.exe
+
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            label: AppleSilicon
+          - runner: macos-15-intel
+            label: Intel
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Link the app to the website
+        env:
+          SITE: ${{ vars.SANDHYA_SITE_URL }}
+        run: |
+          python -c "import json,os; json.dump({'site': os.environ.get('SITE','').strip().rstrip('/')}, open('site.json','w'))"
+      - name: Get the parts
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-mac.txt
+      - name: Build Sandhya OS.app
+        run: |
+          pyinstaller --noconfirm --clean sandhya.spec
+          codesign --force --deep --sign - "dist/Sandhya OS.app"
+          codesign --verify --deep --strict "dist/Sandhya OS.app"
+      - name: Check the app has everything
+        run: |
+          SANDHYA_SELFTEST="$PWD/selftest.txt" "dist/Sandhya OS.app/Contents/MacOS/Sandhya OS" || { cat selftest.txt; exit 1; }
+          cat selftest.txt
+      - name: Make the disk image
+        run: |
+          mkdir -p dmg
+          cp -R "dist/Sandhya OS.app" dmg/
+          ln -s /Applications dmg/Applications
+          for i in 1 2 3; do
+            hdiutil create -volname "Sandhya OS" -srcfolder dmg -ov -format UDZO "Sandhya-OS-Mac-${{ matrix.label }}.dmg" && break
+            sleep 10
+          done
+          test -f "Sandhya-OS-Mac-${{ matrix.label }}.dmg"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ../.github/scripts/publish.sh "Sandhya-OS-Mac-${{ matrix.label }}.dmg"

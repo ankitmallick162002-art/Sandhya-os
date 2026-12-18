@@ -1,0 +1,7 @@
+desktop/build/
+desktop/dist/
+desktop/dist-installer/
+desktop/dmg/
+desktop/*.dmg
+desktop/selftest.txt
+__pycache__/

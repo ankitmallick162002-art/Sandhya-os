@@ -1,0 +1,6 @@
+pyinstaller
+pywebview
+screen-brightness-control
+psutil
+winotify
+plyer
